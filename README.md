@@ -1,107 +1,109 @@
-# Sistema de Gestão para Restaurantes
+# Restaurant Management System
 
-Aplicativo que conecta garçom, caixa, gerência, cozinha, bar e o cliente na mesa em tempo real. Desenvolvido em dupla como Trabalho de Conclusão de Curso do Técnico em Informática (Colégio SATC, 2026), em fase de implantação no Restaurante Garcia.
+[Versão em português](README.pt-BR.md)
 
-> O código-fonte é privado por se tratar de um produto comercial. Este repositório apresenta o projeto: o problema, as funcionalidades, as decisões técnicas e as telas. Posso demonstrar o sistema funcionando em uma entrevista.
+An app that connects waiters, cashier, management, kitchen, bar and the customer at the table in real time. Built as a two-person capstone project for the IT Technician program at Colégio SATC (2026), and currently being rolled out at Restaurante Garcia, a real restaurant in southern Brazil.
+
+> The source code is private because this is a commercial product. This repository presents the project: the problem, the features, the technical decisions and the screens. I'm happy to demo the system live in an interview.
 
 <p align="center">
-  <img src="imagens/capa.jpg" width="820" alt="O app no computador do caixa, no tablet da mesa e no celular do garçom">
+  <img src="imagens/capa.jpg" width="820" alt="The app on the cashier's computer, the table tablet and the waiter's phone">
 </p>
 
 ---
 
-## O problema
+## The problem
 
-Em um restaurante movimentado, o pedido passa por várias mãos: o garçom anota no papel, leva até a cozinha, o caixa precisa descobrir o que cada mesa consumiu e o gerente só sabe quanto vendeu no fim do dia. Isso gera pedido perdido, conta errada, cliente esperando para ser atendido e nenhum dado para tomar decisões.
+In a busy restaurant, an order goes through many hands: the waiter writes it on paper and walks it to the kitchen, the cashier has to figure out what each table had, and the manager only finds out how much was sold at the end of the day. The result is lost orders, wrong bills, customers waiting to be served and no data to make decisions.
 
-## A solução
+## The solution
 
-Um único aplicativo, com uma área para cada função, em que todos enxergam a mesma informação no mesmo instante:
+A single app with one area for each role, where everyone sees the same information at the same moment:
 
-| Perfil | O que faz no app |
+| Role | What they do in the app |
 |---|---|
-| **Garçom** (celular) | Vê o mapa de mesas (livre, ocupada, chamando, pediu a conta, reservada), lança o pedido pelo cardápio, envia a comanda para a cozinha e o bar, marca o que foi entregue e vê há quanto tempo cada mesa espera a comida. |
-| **Atendente / caixa** (computador ou celular) | Recebe o pagamento (dinheiro, Pix, débito, crédito), divide a conta por pessoa ou por item, aplica desconto com autorização do gerente, reserva mesas e fecha a mesa. |
-| **Gerente** (computador) | Acompanha o salão ao vivo, cadastra cardápio, funcionários, mesas, reservas e eventos, configura impressoras e tablets e vê relatórios por período, prato, forma de pagamento, equipe e tempo de espera, com exportação em planilha, PDF e Word. |
-| **Cliente** (tablet na mesa) | Consulta o cardápio com fotos, monta o próprio pedido (tamanho, adicionais, o que retirar, como servir a bebida), que vai direto para a cozinha e o bar, acompanha o que já chegou, chama o garçom e pede a conta. |
-| **Cozinha e bar** | Recebem a comanda impressa automaticamente, separada por setor, só com o que mudou desde o último envio. |
+| **Waiter** (phone) | Sees the table map (free, occupied, calling, asked for the bill, reserved), places orders from the menu, sends tickets to the kitchen and bar, marks what was delivered and sees how long each table has been waiting for food. |
+| **Cashier** (computer or phone) | Takes payment (cash, Pix, debit, credit), splits the bill by person or by item, applies discounts with manager approval, books tables and closes the table. |
+| **Manager** (computer) | Watches the dining room live, manages the menu, staff, tables, reservations and events, configures printers and tablets, and views reports by period, dish, payment method, staff and waiting time, with export to spreadsheet, PDF and Word. |
+| **Customer** (table tablet) | Browses the menu with photos, builds their own order (size, extras, what to leave out, how to serve the drink), which goes straight to the kitchen and bar, follows what has arrived, calls the waiter and asks for the bill. |
+| **Kitchen and bar** | Receive the ticket printed automatically, split by station, containing only what changed since the last send. |
 
 ---
 
-## Telas
+## Screens
 
-> Imagens com dados fictícios, de um banco de demonstração.
+> Images use fictional data from a demo database.
 
-### Garçom
+### Waiter
 
 <p>
-  <img src="imagens/garcom-mesas.png" width="230" alt="Mapa de mesas">
-  <img src="imagens/garcom-cardapio.png" width="230" alt="Cardápio para lançar o pedido">
-  <img src="imagens/garcom-comanda.png" width="230" alt="Comanda com a entrega da comida">
-  <img src="imagens/garcom-modo-escuro.png" width="230" alt="Modo escuro">
+  <img src="imagens/garcom-mesas.png" width="230" alt="Table map">
+  <img src="imagens/garcom-cardapio.png" width="230" alt="Menu for placing an order">
+  <img src="imagens/garcom-comanda.png" width="230" alt="Order ticket with food delivery status">
+  <img src="imagens/garcom-modo-escuro.png" width="230" alt="Dark mode">
 </p>
 
-Mapa de mesas com uma cor para cada situação, chamados em destaque e tempo de espera da comida; cardápio com busca; comanda com a entrega de cada prato; e modo escuro.
+Table map with one color per status, highlighted calls and food waiting time; searchable menu; ticket showing the delivery of each dish; and dark mode.
 
-### Atendente
+### Cashier
 
-<img src="imagens/atendente-pagamento.png" width="800" alt="Tela de pagamento com a conta dividida">
+<img src="imagens/atendente-pagamento.png" width="800" alt="Payment screen with the bill split">
 
-Conta da mesa dividida entre duas pessoas, com o Pix da primeira já lançado e o que falta pagar. Também tem desconto ou cortesia e CPF na nota.
+A table's bill split between two people, with the first person's Pix payment already recorded and the remaining balance. It also supports discounts or complimentary items and a tax ID on the receipt.
 
-### Tablet do cliente
+### Table tablet
 
-<img src="imagens/tablet-inicio.png" width="800" alt="Tela inicial do tablet da mesa">
+<img src="imagens/tablet-inicio.png" width="800" alt="Table tablet home screen">
 
-<img src="imagens/tablet-pedido.png" width="800" alt="Passo a passo do prato no tablet">
+<img src="imagens/tablet-pedido.png" width="800" alt="Step-by-step dish customization on the tablet">
 
-O cliente vê o resumo do próprio pedido e monta o pedido sozinho: escolhe o prato, tira o que não quer e escreve uma observação. O pedido sai direto para a cozinha e o bar.
+Customers see a summary of their own order and build it themselves: pick the dish, remove what they don't want and add a note. The order goes straight to the kitchen and bar.
 
-### Gerente
+### Manager
 
-<img src="imagens/gerente-inicio.png" width="800" alt="Painel inicial do gerente">
+<img src="imagens/gerente-inicio.png" width="800" alt="Manager home dashboard">
 
-<img src="imagens/gerente-relatorios.png" width="800" alt="Relatórios de vendas">
+<img src="imagens/gerente-relatorios.png" width="800" alt="Sales reports">
 
-Painel com as reservas do dia, o que precisa de atenção agora (chamados, comida atrasada) e o salão ao vivo. Relatórios por assunto, com exportação em planilha, PDF e Word.
+Dashboard with today's reservations, what needs attention right now (calls, late food) and the live dining room. Reports by topic, with export to spreadsheet, PDF and Word.
 
 ### Login
 
-<img src="imagens/login.png" width="250" alt="Tela de login">
+<img src="imagens/login.png" width="250" alt="Login screen">
 
-Cada funcionário entra com a própria conta e cai direto na área da sua função. O tablet entra com a conta da mesa dele.
+Each employee signs in with their own account and lands directly in their role's area. Each tablet signs in with its table's account.
 
 ---
 
-## Minha parte no projeto
+## My part in the project
 
-- **Tablet do cliente:** cardápio, pedido feito pelo próprio cliente com personalização do prato e envio direto para a cozinha e o bar.
-- **Fluxo de pedidos do garçom:** lançamento dos itens, envio da comanda e controle de entrega de cada mesa.
-- **Módulo do atendente completo:** validação do pedido antes de cobrar, descontos e formas de pagamento.
-- **Banco de dados:** modelagem e manutenção das coleções no Firebase, junto com meu colega de equipe.
+- **Table tablet:** menu, self-service ordering with dish customization and direct sending to the kitchen and bar.
+- **Waiter order flow:** adding items, sending tickets and tracking delivery for each table.
+- **Full cashier module:** order validation before charging, discounts and payment methods.
+- **Database:** modeling and maintaining the Firebase collections, together with my teammate.
 
-## Tecnologias
+## Tech stack
 
-- **React Native + Expo**: um único código para Android, tablet e navegador
-- **Firebase Authentication**: login e perfis de acesso
-- **Cloud Firestore**: banco em tempo real, com regras de segurança por perfil
-- **Cloud Functions**: integrações no servidor (notificações push e nota fiscal, prontas para publicar)
-- **React Navigation**: uma pilha de telas para cada perfil
-- **Impressão térmica em rede (ESC/POS)**: comandas para cozinha e bar
-- **GitHub Actions**: testes automáticos a cada envio de código
+- **React Native + Expo**: a single codebase for Android, tablet and browser
+- **Firebase Authentication**: sign-in and access roles
+- **Cloud Firestore**: real-time database with role-based security rules
+- **Cloud Functions**: server-side integrations (push notifications and electronic invoices, ready to deploy)
+- **React Navigation**: one screen stack per role
+- **Network thermal printing (ESC/POS)**: tickets for the kitchen and bar
+- **GitHub Actions**: automated tests on every push
 
-## Decisões técnicas e desafios
+## Technical decisions and challenges
 
-- **Tempo real sem conflito.** Mesas, pedidos e chamados são atualizados ao vivo em todos os aparelhos. Operações com dinheiro (receber, cancelar, mover mesa) rodam em **transações**: dois atendentes na mesma mesa nunca registram a venda duas vezes.
-- **Segurança no servidor, não só na tela.** O perfil de cada usuário é conferido pelas regras do Firestore em toda escrita. Esconder um botão no app não é tratado como segurança. O tablet da mesa só enxerga a própria mesa, e o nome de quem reservou fica num documento que só a equipe lê.
-- **Funciona sem internet.** Se a conexão cair, a comanda e outras ações ficam guardadas no aparelho e são enviadas quando a internet volta, sem duplicar nem perder pedidos.
-- **Regra de negócio separada da tela.** Cálculo de conta, divisão, caixa, tempo de espera e relatórios ficam em funções puras, fáceis de testar.
-- **Testes automatizados.** Mais de 400 testes cobrem a lógica, as regras de segurança do banco e o uso das telas no navegador. Um deles roda um dia inteiro do restaurante (reserva, pedido pelo tablet, entrega, pagamento, estorno) com uma conta por pessoa e as regras reais do Firestore nos emuladores. Esse teste já encontrou dois defeitos que os testes com banco simulado não pegavam.
-- **Pensado para quem usa.** Modo claro e escuro, botões grandes para o salão, uma cor para cada situação da mesa e avisos claros em vez de mensagens técnicas.
+- **Real time without conflicts.** Tables, orders and calls update live on every device. Money operations (receiving payment, cancelling, moving a table) run inside **transactions**, so two cashiers on the same table never record the same sale twice.
+- **Security on the server, not just on the screen.** Firestore rules check each user's role on every write. Hiding a button in the app is not treated as security. A table tablet can only see its own table, and the name of whoever made a reservation is kept in a document only staff can read.
+- **Works offline.** If the connection drops, tickets and other actions are stored on the device and sent when the internet comes back, without duplicating or losing orders.
+- **Business logic separate from the UI.** Bill calculation, splitting, cash register, waiting time and reports live in pure functions that are easy to test.
+- **Automated tests.** More than 400 tests cover the logic, the database security rules and the screens in the browser. One of them runs a full restaurant day (reservation, tablet order, delivery, payment, refund) with one account per person and the real Firestore rules in the emulators. That test has already caught two bugs that tests with a mocked database missed.
+- **Designed for the people using it.** Light and dark mode, large buttons for the dining room, one color per table status and clear messages instead of technical errors.
 
-## Equipe
+## Team
 
 - **Kaiki Pereira Mariano**: [LinkedIn](https://www.linkedin.com/in/kaiki-mariano) · [GitHub](https://github.com/1kaiki)
 - **Gustavo Budny**: [GitHub](https://github.com/Gustavobudny)
 
-Contato: kaikipereiramariano@gmail.com
+Contact: kaikipereiramariano@gmail.com
