@@ -22,10 +22,10 @@ A single app with one area for each role, where everyone sees the same informati
 
 | Role | What they do in the app |
 |---|---|
-| **Waiter** (phone) | Sees the table map (free, occupied, calling, asked for the bill, reserved), places orders from the menu, sends tickets to the kitchen and bar, marks what was delivered and sees how long each table has been waiting for food. |
+| **Waiter** (phone) | Sees the table map (free, occupied, calling, asked for the bill, reserved), with each table assigned to the waiter who opened it, places orders from the menu, sends tickets to the kitchen and bar, marks what was delivered and sees how long each table has been waiting for food. |
 | **Cashier** (computer or phone) | Takes payment (cash, Pix, debit, credit), splits the bill by person or by item, applies discounts with manager approval, books tables and closes the table. |
-| **Manager** (computer) | Watches the dining room live, manages the menu, staff, tables, reservations and events, configures printers and tablets, and views reports by period, dish, payment method, staff and waiting time, with export to spreadsheet, PDF and Word. |
-| **Customer** (table tablet) | Browses the menu with photos, builds their own order (size, extras, what to leave out, how to serve the drink), which goes straight to the kitchen and bar, follows what has arrived, calls the waiter and asks for the bill. |
+| **Manager** (computer) | Watches the dining room live, manages the menu, staff, tables, reservations, events and happy hour promotions, configures printers and tablets, and views reports by period, dish, payment method, staff and waiting time, with export to spreadsheet, PDF and Word. |
+| **Customer** (table tablet) | Browses the menu with photos, builds their own order (size, extras, what to leave out, how to serve the drink), which the waiter confirms before it goes to the kitchen and bar, follows what has arrived, calls the waiter and asks for the bill. |
 | **Kitchen and bar** | Receive the ticket printed automatically, split by station, containing only what changed since the last send. |
 
 ---
@@ -47,17 +47,19 @@ Table map with one color per status, highlighted calls and food waiting time; se
 
 ### Cashier
 
-<img src="imagens/atendente-pagamento.png" width="800" alt="Payment screen with the bill split">
+<img src="imagens/atendente-pagamento.png" width="800" alt="Payment screen in three steps: adjustments, payment method and confirmation">
 
-A table's bill split between two people, with the first person's Pix payment already recorded and the remaining balance. It also supports discounts or complimentary items and a tax ID on the receipt.
+Payment in three steps: adjustments if needed (discount, complimentary item, tax ID on the receipt), how the customer pays and confirmation, with the total always at the top. The bill can also be split by person or by item.
 
 ### Table tablet
 
 <img src="imagens/tablet-inicio.png" width="800" alt="Table tablet home screen">
 
+<img src="imagens/tablet-cardapio.png" width="800" alt="Tablet menu: tapping a price adds the dish to the order">
+
 <img src="imagens/tablet-pedido.png" width="800" alt="Step-by-step dish customization on the tablet">
 
-Customers see a summary of their own order and build it themselves: pick the dish, remove what they don't want and add a note. The order goes straight to the kitchen and bar.
+Customers build their own order: tapping a price adds the dish in that size, the menu marks what was already chosen and a green bar shows the running total. Dishes with options open a short step by step (remove an ingredient, add extras, leave a note). The waiter confirms the order before it goes to the kitchen and bar; a restaurant can also choose to send it straight to them.
 
 ### Manager
 
@@ -77,7 +79,7 @@ Each employee signs in with their own account and lands directly in their role's
 
 ## My part in the project
 
-- **Table tablet:** menu, self-service ordering with dish customization and direct sending to the kitchen and bar.
+- **Table tablet:** menu, self-service ordering with dish customization and sending the order to the waiter or straight to the kitchen and bar.
 - **Waiter order flow:** adding items, sending tickets and tracking delivery for each table.
 - **Full cashier module:** order validation before charging, discounts and payment methods.
 - **Database:** modeling and maintaining the Firebase collections, together with my teammate.

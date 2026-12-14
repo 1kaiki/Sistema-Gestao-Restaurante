@@ -22,10 +22,10 @@ Um único aplicativo, com uma área para cada função, em que todos enxergam a 
 
 | Perfil | O que faz no app |
 |---|---|
-| **Garçom** (celular) | Vê o mapa de mesas (livre, ocupada, chamando, pediu a conta, reservada), lança o pedido pelo cardápio, envia a comanda para a cozinha e o bar, marca o que foi entregue e vê há quanto tempo cada mesa espera a comida. |
+| **Garçom** (celular) | Vê o mapa de mesas (livre, ocupada, chamando, pediu a conta, reservada), com cada mesa ficando com o garçom que a abriu, lança o pedido pelo cardápio, envia a comanda para a cozinha e o bar, marca o que foi entregue e vê há quanto tempo cada mesa espera a comida. |
 | **Atendente / caixa** (computador ou celular) | Recebe o pagamento (dinheiro, Pix, débito, crédito), divide a conta por pessoa ou por item, aplica desconto com autorização do gerente, reserva mesas e fecha a mesa. |
-| **Gerente** (computador) | Acompanha o salão ao vivo, cadastra cardápio, funcionários, mesas, reservas e eventos, configura impressoras e tablets e vê relatórios por período, prato, forma de pagamento, equipe e tempo de espera, com exportação em planilha, PDF e Word. |
-| **Cliente** (tablet na mesa) | Consulta o cardápio com fotos, monta o próprio pedido (tamanho, adicionais, o que retirar, como servir a bebida), que vai direto para a cozinha e o bar, acompanha o que já chegou, chama o garçom e pede a conta. |
+| **Gerente** (computador) | Acompanha o salão ao vivo, cadastra cardápio, funcionários, mesas, reservas, eventos e promoções de happy hour, configura impressoras e tablets e vê relatórios por período, prato, forma de pagamento, equipe e tempo de espera, com exportação em planilha, PDF e Word. |
+| **Cliente** (tablet na mesa) | Consulta o cardápio com fotos, monta o próprio pedido (tamanho, adicionais, o que retirar, como servir a bebida), que o garçom confirma antes de ir para a cozinha e o bar, acompanha o que já chegou, chama o garçom e pede a conta. |
 | **Cozinha e bar** | Recebem a comanda impressa automaticamente, separada por setor, só com o que mudou desde o último envio. |
 
 ---
@@ -47,17 +47,19 @@ Mapa de mesas com uma cor para cada situação, chamados em destaque e tempo de 
 
 ### Atendente
 
-<img src="imagens/atendente-pagamento.png" width="800" alt="Tela de pagamento com a conta dividida">
+<img src="imagens/atendente-pagamento.png" width="800" alt="Tela de pagamento em três passos: ajustes, forma de pagamento e confirmação">
 
-Conta da mesa dividida entre duas pessoas, com o Pix da primeira já lançado e o que falta pagar. Também tem desconto ou cortesia e CPF na nota.
+Pagamento em três passos: ajustes se precisar (desconto, cortesia, CPF na nota), como o cliente vai pagar e a confirmação, com o total sempre no topo. A conta também pode ser dividida por pessoa ou por item.
 
 ### Tablet do cliente
 
 <img src="imagens/tablet-inicio.png" width="800" alt="Tela inicial do tablet da mesa">
 
+<img src="imagens/tablet-cardapio.png" width="800" alt="Cardápio do tablet: tocar no preço adiciona o prato ao pedido">
+
 <img src="imagens/tablet-pedido.png" width="800" alt="Passo a passo do prato no tablet">
 
-O cliente vê o resumo do próprio pedido e monta o pedido sozinho: escolhe o prato, tira o que não quer e escreve uma observação. O pedido sai direto para a cozinha e o bar.
+O cliente monta o próprio pedido: tocar no preço adiciona o prato naquele tamanho, o cardápio marca o que já foi escolhido e uma barra verde mostra o total. Prato com opções abre um passo a passo curto (tirar um ingrediente, adicionais, observação). O garçom confirma o pedido antes de ir para a cozinha e o bar; o restaurante também pode escolher mandar direto.
 
 ### Gerente
 
@@ -77,7 +79,7 @@ Cada funcionário entra com a própria conta e cai direto na área da sua funç�
 
 ## Minha parte no projeto
 
-- **Tablet do cliente:** cardápio, pedido feito pelo próprio cliente com personalização do prato e envio direto para a cozinha e o bar.
+- **Tablet do cliente:** cardápio, pedido feito pelo próprio cliente com personalização do prato e envio para o garçom confirmar ou direto para a cozinha e o bar.
 - **Fluxo de pedidos do garçom:** lançamento dos itens, envio da comanda e controle de entrega de cada mesa.
 - **Módulo do atendente completo:** validação do pedido antes de cobrar, descontos e formas de pagamento.
 - **Banco de dados:** modelagem e manutenção das coleções no Firebase, junto com meu colega de equipe.
